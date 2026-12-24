@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tej AI – Free AI Assistant (Android App & Web)</title>
+<meta name="description" content="Tej AI is a free AI chat assistant in Hindi and English. Ask, learn, write and listen. Works in Chrome and as an Android APK. Developed by Anmol Sharma.">
+<style>
+:root{--blue1:#8ec5ff;--blue2:#2b6ff2;--deep:#0a1630;--silver:#e9f2ff;--ink:#0e1830}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:linear-gradient(180deg,#0a1630 0%,#0e2148 55%,#12295c 100%);color:#e9f2ff;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+nav .brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+nav a{color:#bcd6ff;text-decoration:none;font-size:.95rem;margin-left:18px}
+.metal{background:linear-gradient(100deg,#f4f9ff 0%,#9cc4f7 20%,#3f7ff0 45%,#bcd2f5 60%,#1d4fd7 80%,#a8c8f0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:64px 0 40px;text-align:center}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#9cc4f7;border:1px solid #2c4a86;border-radius:999px;padding:6px 14px;margin-bottom:18px}
+h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:900;letter-spacing:1px;line-height:1.05}
+.tag{font-size:clamp(1.15rem,4vw,1.5rem);margin:14px 0 10px;color:#dbe8ff;font-weight:600}
+.sub{max-width:640px;margin:0 auto;color:#a9c4ee;font-size:1rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:14px;padding:16px 30px;font-size:1.05rem;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#3f7ff0,#1d4fd7);color:#fff;box-shadow:0 10px 30px rgba(43,111,242,.35)}
+.btn-chrome{background:linear-gradient(135deg,#eaf2ff,#c9dcf8);color:#12295c;box-shadow:0 8px 24px rgba(200,220,255,.15)}
+.btn-outline{border:1.5px solid #3f7ff0;color:#cfe2ff;padding:10px 22px;font-size:.95rem}
+section{padding:56px 0}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;margin-bottom:10px}
+.lead{color:#a9c4ee;max-width:680px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(140,180,255,.18);border-radius:16px;padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{font-size:.92rem;color:#a9c4ee}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.step .num{font-size:2rem;font-weight:900}
+.dl{background:radial-gradient(ellipse at top,rgba(63,127,240,.22),transparent 70%);text-align:center}
+.dl .btn{min-width:260px;margin:8px 6px}
+.note{font-size:.85rem;color:#8fb0e0;margin-top:14px}
+.dev{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.dev .badge{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#3f7ff0,#9cc4f7);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#0a1630;flex-shrink:0}
+.support{background:rgba(255,255,255,.04);border-top:1px solid rgba(140,180,255,.15);text-align:center}
+.support a{color:#9cc4f7;text-decoration:none;font-weight:700;font-size:1.1rem}
+footer{text-align:center;padding:26px 0 40px;color:#7c97c4;font-size:.85rem}
+a.link{color:#9cc4f7}
+@media(max-width:600px){.btn{display:block;width:100%;margin:10px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="brand metal">Tej AI</span><span><a href="#download">Download</a><a href="#support">Support</a></span></nav>
+<header>
+<span class="eyebrow">Made in India &middot; Free</span>
+<h1 class="metal">Tej AI</h1>
+<p class="tag">आपका अपना AI साथी — पूछो, सीखो, सुनो।</p>
+<p class="sub">A free ChatGPT-style AI assistant in Hindi and English. Ask questions, learn, write, and listen to every answer out loud. No sign-up needed to start.</p>
+<p style="margin-top:26px"><a class="btn btn-outline" href="#download">Get Tej AI ↓</a></p>
+</header>
+
+<section>
+<h2>Tej AI क्या है?</h2>
+<p class="lead">Tej AI ek free AI chat assistant hai. Hindi ya English mein kuch bhi poocho: homework, general knowledge, likhai, ideas, ya sirf baat-cheet. Har jawab screen par aata hai, aur chahein to use awaaz mein bhi sun sakte hain.</p>
+</section>
+
+<section style="padding-top:0">
+<h2>Yeh kaise kaam karta hai</h2>
+<div class="steps">
+<div class="step"><div class="num metal">1</div><h3>Kholo</h3><p style="color:#a9c4ee;font-size:.92rem">Chrome mein website kholo, ya Android APK install karo.</p></div>
+<div class="step"><div class="num metal">2</div><h3>Poochho</h3><p style="color:#a9c4ee;font-size:.92rem">Apna sawaal type karo — Hindi, English ya Hinglish mein.</p></div>
+<div class="step"><div class="num metal">3</div><h3>Suno</h3><p style="color:#a9c4ee;font-size:.92rem">Jawab padho, ya Listen button dabakar awaaz mein suno.</p></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>Features</h2>
+<div class="cards">
+<div class="card"><h3 class="metal">AI Chat Assistant</h3><p>ChatGPT-style answers for study, work and everyday questions.</p></div>
+<div class="card"><h3 class="metal">Hindi + English</h3><p>Poochho jis bhasha mein aaram ho — dono samajh aata hai.</p></div>
+<div class="card"><h3 class="metal">Listen Feature</h3><p>Har jawab awaaz mein sun sakte hain — unke liye bhi jo padhna mushkil find karte hain.</p></div>
+<div class="card"><h3 class="metal">Works in Chrome</h3><p>Kuch install karne ki zaroorat nahi — browser kholo aur turant chalu.</p></div>
+<div class="card"><h3 class="metal">Android APK</h3><p>Ek click install — phone par apna app, apna icon.</p></div>
+<div class="card"><h3 class="metal">Smart Modes</h3><p>Mission, Teach Tej, Advisors, Future me aur Write-or-Edit — har kaam ke liye ek mode.</p></div>
+</div>
+</section>
+
+<section id="download" class="dl">
+<h2>Tej AI free mein download karo</h2>
+<p class="lead" style="margin:0 auto">Pehle Chrome mein try karo, pasand aaye to APK install kar lo.</p>
+<a class="btn btn-primary" href="https://github.com/sharmakalimpong111-bit/Tej-ai/releases/tag/v1.15" rel="noopener">⬇ Download APK (v1.15)</a>
+<a class="btn btn-chrome" href="https://tejai.tejaiapp.workers.dev" rel="noopener">🌐 Use with Chrome</a>
+<p class="note">Dono free hain. APK needs Android 5.0 or above.</p>
+</section>
+
+<section>
+<h2>Developer</h2>
+<div class="dev">
+<div class="badge">AS</div>
+<div>
+<h3>Anmol Sharma</h3>
+<p style="color:#a9c4ee;max-width:640px">18-year-old developer from Kalimpong, India. Tej AI ko akele banaya hai — app, website aur backend sab kuch khud. Yeh app bilkul free hai, taaki har koi AI ka istemal kar sake.</p>
+<p style="margin-top:10px"><a class="link" href="https://github.com/sharmakalimpong111-bit" rel="noopener">GitHub: sharmakalimpong111-bit</a></p>
+</div>
+</div>
+</section>
+
+<section id="support" class="support">
+<h2>Support</h2>
+<p class="lead" style="margin:0 auto 14px">Koi problem, sawaal ya feedback? Seedha email karo:</p>
+<a href="mailto:anmolsharmaaa838@gmail.com">anmolsharmaaa838@gmail.com</a>
+<p class="note">Email karte time apna sawaal likh dena, jaldi reply milega.</p>
+</section>
+
+<footer>© 2026 Tej AI &middot; Developed by Anmol Sharma &middot; Made in India</footer>
+</div>
+</body>
+</html>
