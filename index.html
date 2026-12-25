@@ -8,16 +8,25 @@
 <style>
 :root{--blue1:#3f7ff0;--blue2:#1d4fd7;--deep:#12295c;--ink:#1b2a4a}
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:#ffffff;color:#1b2a4a;line-height:1.6;overflow-x:hidden}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+section{padding:56px 0;scroll-margin-top:70px}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;margin-bottom:10px}
+.lead{color:#4a5f85;max-width:680px}
+.metal{background:linear-gradient(100deg,#0a3fa8 0%,#3f7ff0 25%,#6fa8f5 45%,#1d4fd7 60%,#7db2f7 80%,#2b6ff2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .25s ease}
+nav.scrolled{box-shadow:0 4px 20px rgba(18,41,92,.10)}
+nav .in{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
 nav .brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px;display:inline-flex;align-items:center;gap:9px}
 nav .brand-mark{width:30px;height:30px;border-radius:9px;box-shadow:0 2px 8px rgba(18,41,92,.18)}
-nav a{color:#33507e;text-decoration:none;font-size:.95rem;margin-left:18px}
-.metal{background:linear-gradient(100deg,#0a3fa8 0%,#3f7ff0 25%,#6fa8f5 45%,#1d4fd7 60%,#7db2f7 80%,#2b6ff2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-header{padding:64px 0 40px;text-align:center}
-.hero-logo{display:block;width:150px;height:150px;border-radius:26px;object-fit:cover;box-shadow:0 14px 40px rgba(18,41,92,.22);margin:0 auto 22px}
-.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#2b6ff2;border:1px solid #c9dcf8;border-radius:999px;padding:6px 14px;margin-bottom:18px}
+nav a{color:#33507e;text-decoration:none;font-size:.95rem;margin-left:18px;transition:color .15s ease}
+nav a:hover{color:#1d4fd7}
+header{padding:64px 0 40px;text-align:center;position:relative}
+header::before{content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:560px;height:560px;background:radial-gradient(circle,rgba(63,127,240,.16),rgba(63,127,240,0) 65%);pointer-events:none}
+.hero-logo{display:block;width:150px;height:150px;border-radius:26px;object-fit:cover;box-shadow:0 14px 40px rgba(18,41,92,.22);margin:0 auto 22px;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#2b6ff2;border:1px solid #c9dcf8;border-radius:999px;padding:6px 14px;margin-bottom:18px;background:rgba(255,255,255,.7)}
 h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:900;letter-spacing:1px;line-height:1.05}
 .tag{font-size:clamp(1.15rem,4vw,1.5rem);margin:14px 0 10px;color:#12295c;font-weight:600}
 .sub{max-width:640px;margin:0 auto;color:#4a5f85;font-size:1rem}
@@ -27,18 +36,27 @@ h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:900;letter-spacing:1px;line-hei
 .btn-chrome{background:linear-gradient(135deg,#eaf2ff,#c9dcf8);color:#12295c;border:1px solid #b3cdf5;box-shadow:0 8px 24px rgba(43,111,242,.12)}
 .btn-outline{border:1.5px solid #2b6ff2;color:#1d4fd7;padding:10px 22px;font-size:.95rem}
 .btn-google{background:#ffffff;color:#3c4043;border:1.5px solid #d4e2f8;box-shadow:0 8px 24px rgba(43,111,242,.10)}
-section{padding:56px 0}
-h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;margin-bottom:10px}
-.lead{color:#4a5f85;max-width:680px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
-.card{background:#f4f8ff;border:1px solid #d4e2f8;border-radius:16px;padding:20px}
+.card{background:#ffffff;border:1px solid #d4e2f8;border-radius:16px;padding:20px;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,41,92,.10)}
+.card .ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3f7ff0,#9cc4f7);display:flex;align-items:center;justify-content:center;margin-bottom:12px;box-shadow:0 6px 14px rgba(43,111,242,.22)}
+.card .ico svg{width:22px;height:22px;display:block}
 .card h3{font-size:1.05rem;margin-bottom:6px}
 .card p{font-size:.92rem;color:#4a5f85}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
-.step .num{font-size:2rem;font-weight:900}
+.step .num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3f7ff0,#1d4fd7);color:#fff;font-size:1.4rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px;box-shadow:0 8px 20px rgba(43,111,242,.28)}
+.step h3{margin-bottom:4px}
 .dl{background:radial-gradient(ellipse at top,rgba(63,127,240,.10),transparent 70%);text-align:center}
 .dl .btn{min-width:260px;margin:8px 6px}
 .note{font-size:.85rem;color:#5b719b;margin-top:14px}
+.phones{display:flex;gap:34px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-top:30px}
+.phone{width:250px;background:#101828;border-radius:34px;padding:10px;box-shadow:0 24px 50px rgba(18,41,92,.28);transition:transform .25s ease}
+.phone:hover{transform:translateY(-6px) scale(1.02)}
+.phone img{display:block;width:100%;border-radius:24px}
+.phone .cap{color:#dbe7fb;font-size:.85rem;font-weight:600;text-align:center;padding:10px 0 4px}
+.tilt-l{transform:rotate(-3deg)}
+.tilt-r{transform:rotate(3deg)}
+.tilt-l:hover,.tilt-r:hover{transform:translateY(-6px) rotate(0deg) scale(1.02)}
 .dev{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .dev .badge{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#3f7ff0,#9cc4f7);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#ffffff;flex-shrink:0}
 .badge img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
@@ -53,7 +71,10 @@ footer .soc a{display:flex;align-items:center;gap:8px;text-decoration:none;backg
 footer .soc a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(18,41,92,.14)}
 footer .soc svg{width:20px;height:20px;display:block}
 a.link{color:#2b6ff2}
-@media(max-width:600px){.btn{display:block;width:100%;margin:10px 0}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-logo{animation:none}}
+@media(max-width:600px){.btn{display:block;width:100%;margin:10px 0}.phones{gap:20px}.phone{width:220px}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -72,8 +93,8 @@ a.link{color:#2b6ff2}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6038123870327360" crossorigin="anonymous"></script>
   </head>
 <body>
+<nav id="nav"><div class="wrap in"><span class="brand metal"><img class="brand-mark" src="/logo.jpg" alt="Tej AI logo">Tej AI</span><span><a href="#screens">Preview</a><a href="#download">Download</a><a href="#about">About</a><a href="#support">Support</a></span></div></nav>
 <div class="wrap">
-<nav><span class="brand metal"><img class="brand-mark" src="/logo.jpg" alt="Tej AI logo">Tej AI</span><span><a href="#download">Download</a><a href="#about">About</a><a href="#support">Support</a></span></nav>
 <header>
 <img class="hero-logo" src="/logo.jpg" alt="Tej AI logo" width="150" height="150">
 <span class="eyebrow">Made in India &middot; Free</span>
@@ -83,38 +104,49 @@ a.link{color:#2b6ff2}
 <p style="margin-top:26px"><a class="btn btn-outline" href="#download">Get Tej AI ↓</a></p>
 </header>
 
+<section id="screens">
+<h2>See it in action</h2>
+<p class="lead">A clean, simple home screen. Open the app and start talking to your own AI in seconds.</p>
+<div class="phones">
+<div class="phone tilt-l reveal"><img src="/shots/home.jpg" alt="Tej AI home screen" loading="lazy"><div class="cap">Home screen</div></div>
+<div class="phone tilt-r reveal"><img src="/shots/drawer.jpg" alt="Tej AI smart menu" loading="lazy"><div class="cap">Smart menu — learn, teach, write</div></div>
+</div>
+</section>
+
 <section>
 <h2>What is Tej AI?</h2>
-<p class="lead">Tej AI is a free AI chat assistant. Ask it anything in Hindi or English: homework, general knowledge, writing, ideas, or just a friendly chat. Every answer appears on screen, and you can listen to it out loud too. Tej AI is completely free, so you never need to buy credits or a subscription. It is the first Indian AI app that is completely free. One simple request: after using this AI, please give us your feedback. Tell us which features you want and we will add them for you.</p>
+<p class="lead reveal">Tej AI is a free AI chat assistant. Ask it anything in Hindi or English: homework, general knowledge, writing, ideas, or just a friendly chat. Every answer appears on screen, and you can listen to it out loud too. Tej AI is completely free, so you never need to buy credits or a subscription. It is the first Indian AI app that is completely free. One simple request: after using this AI, please give us your feedback. Tell us which features you want and we will add them for you.</p>
 </section>
 
 <section style="padding-top:0">
 <h2>How it works</h2>
 <div class="steps">
-<div class="step"><div class="num metal">1</div><h3>Open</h3><p style="color:#4a5f85;font-size:.92rem">Open the website in Chrome, or install the Android APK.</p></div>
-<div class="step"><div class="num metal">2</div><h3>Ask</h3><p style="color:#4a5f85;font-size:.92rem">Type your question in Hindi, English or Nepali.</p></div>
-<div class="step"><div class="num metal">3</div><h3>Listen</h3><p style="color:#4a5f85;font-size:.92rem">Read the answer, or tap Listen to hear it out loud.</p></div>
+<div class="step reveal"><div class="num">1</div><h3>Open</h3><p style="color:#4a5f85;font-size:.92rem">Open the website in Chrome, or install the Android APK.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>Ask</h3><p style="color:#4a5f85;font-size:.92rem">Type your question in Hindi, English or Nepali.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Listen</h3><p style="color:#4a5f85;font-size:.92rem">Read the answer, or tap Listen to hear it out loud.</p></div>
 </div>
 </section>
 
 <section style="padding-top:0">
 <h2>Features</h2>
 <div class="cards">
-<div class="card"><h3 class="metal">AI Chat Assistant</h3><p>Helpful, fast answers for study, work and everyday questions.</p></div>
-<div class="card"><h3 class="metal">Hindi + English</h3><p>Ask in whichever language you are comfortable with — it understands both.</p></div>
-<div class="card"><h3 class="metal">Listen Feature</h3><p>Hear every answer out loud — helpful for anyone who prefers listening to reading.</p></div>
-<div class="card"><h3 class="metal">Works in Chrome</h3><p>Nothing to install — open the browser and start instantly.</p></div>
-<div class="card"><h3 class="metal">Android APK</h3><p>One-tap install — your own app on the phone, with its own icon.</p></div>
-<div class="card"><h3 class="metal">Smart Modes</h3><p>Mission, Teach Tej, Advisors, Future me and Write-or-Edit — a mode for every task.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5 3.7 6.6-.1 1-.5 2.3-1.4 3.2 1.9-.2 3.5-1 4.6-1.8 1 .2 2 .3 3.1.3 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></div><h3 class="metal">AI Chat Assistant</h3><p>Helpful, fast answers for study, work and everyday questions.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 2 3.5 2.2 6.9H9.8c.2-3.4 1.3-5.7 2.2-6.9zM4.1 13h3c.1 1.9.5 3.7 1.2 5.3A8 8 0 0 1 4.1 13zm3-2h-3a8 8 0 0 1 4.2-5.3A15.6 15.6 0 0 0 7.1 11zM12 19.9c-.9-1.2-2-3.5-2.2-6.9h4.4c-.2 3.4-1.3 5.7-2.2 6.9zm3.7-1.6c.7-1.6 1.1-3.4 1.2-5.3h3a8 8 0 0 1-4.2 5.3z"/></svg></div><h3 class="metal">Hindi + English</h3><p>Ask in whichever language you are comfortable with — it understands both.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2z"/></svg></div><h3 class="metal">Listen Feature</h3><p>Hear every answer out loud — helpful for anyone who prefers listening to reading.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.3 0 2.5.3 3.6.8-.5.8-1.9 2.2-3.6 2.2s-3.1-1.4-3.6-2.2c1.1-.5 2.3-.8 3.6-.8zM5.3 8.2c1 .9 2.6 2 4.4 2.3-.5 2.5-2 4.9-3.4 6.4A8 8 0 0 1 4 12c0-1.4.4-2.7 1.3-3.8zm2.5 10.2c1.4-1.6 3-4 3.7-6.6h1c.7 2.6 2.3 5 3.7 6.6a8 8 0 0 1-8.4 0zm10.9-1.5c-1.4-1.5-2.9-3.9-3.4-6.4 1.8-.3 3.4-1.4 4.4-2.3A8 8 0 0 1 20 12c0 1.9-.5 3.5-1.3 4.9z"/></svg></div><h3 class="metal">Works in Chrome</h3><p>Nothing to install — open the browser and start instantly.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 10v6a1 1 0 0 1-2 0v-6a1 1 0 0 1 2 0zm14 0v6a1 1 0 0 1-2 0v-6a1 1 0 0 1 2 0zM8 11v6a1 1 0 0 0 2 0v-1h4v1a1 1 0 0 0 2 0v-6c0-.3 0-.5-.1-.7l1.8-3.2a.5.5 0 0 0-.9-.5L16 8.9A7 7 0 0 0 12 8a7 7 0 0 0-4 .9L6.2 7.6a.5.5 0 0 0-.9.5L7.1 11c-.1.2-.1.4-.1.7zm2-4.9c.9.6 2.2.6 3.1 0L12 5l-2 1.1z"/></svg></div><h3 class="metal">Android APK</h3><p>One-tap install — your own app on the phone, with its own icon.</p></div>
+<div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 7h16v3H4V7zm0 7h16v3H4v-3zm3-3.5h10v3H7v-3z" opacity="0"/><path fill="#fff" d="M3 5h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 9h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zM6 7.5A1.25 1.25 0 1 0 6 10a1.25 1.25 0 0 0 0-2.5zm0 9A1.25 1.25 0 1 0 6 19a1.25 1.25 0 0 0 0-2.5z"/></svg></div><h3 class="metal">Smart Modes</h3><p>Mission, Teach Tej, Advisors, Future me, Write or edit — modes built for real work.</p></div>
 </div>
 </section>
 
 <section id="download" class="dl">
-<h2>Download Tej AI for free</h2>
-<p class="lead" style="margin:0 auto">Try it in Chrome first, sign in with Google, and install the APK if you like it.</p>
-<a class="btn btn-chrome" href="https://tejai.tejaiapp.workers.dev" rel="noopener">Use with Chrome</a>
-<a class="btn btn-google" href="https://tejai.tejaiapp.workers.dev" rel="noopener"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:9px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a>
+<h2>Download Tej AI — Free</h2>
+<p class="lead" style="margin:0 auto">Choose how you want to use it. Both options are 100% free.</p>
+<p style="margin-top:20px">
+<a class="btn btn-chrome" href="https://tejai.tejaiapp.workers.dev" rel="noopener">🌐 Use with Chrome</a>
+<a class="btn btn-google" href="https://tejai.tejaiapp.workers.dev" rel="noopener"><svg viewBox="0 0 48 48" style="width:20px;height:20px;vertical-align:-4px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a>
 <a class="btn btn-primary" href="https://github.com/sharmakalimpong111-bit/Tej-ai/releases/tag/v1.15" rel="noopener">⬇ Download APK (v1.15)</a>
+</p>
 <p class="note">Both are completely free. The APK needs Android 5.0 or above.</p>
 </section>
 
@@ -173,6 +205,14 @@ document.getElementById('fbsend').onclick=function(){
   var b=t?encodeURIComponent(t):'';
   location.href='mailto:anmolsharmaaa838@gmail.com?subject='+encodeURIComponent('Tej AI Feedback')+(b?'&body='+b:'');
 };
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+}
 </script>
 </body>
 </html>
