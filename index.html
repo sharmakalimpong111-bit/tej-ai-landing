@@ -48,6 +48,10 @@ h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;margin-bottom:10px}
 .support{background:#f7faff;border-top:1px solid #d4e2f8;text-align:center}
 .support a{color:#2b6ff2;text-decoration:none;font-weight:700;font-size:1.1rem}
 footer{text-align:center;padding:26px 0 40px;color:#7c8db0;font-size:.85rem}
+footer .soc{display:flex;gap:14px;justify-content:center;align-items:center;margin:14px 0 6px}
+footer .soc a{display:flex;align-items:center;gap:8px;text-decoration:none;background:#f4f8ff;border:1px solid #d4e2f8;border-radius:999px;padding:8px 16px;color:#1b2a4a;font-weight:700;font-size:.9rem;transition:transform .15s ease, box-shadow .15s ease}
+footer .soc a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(18,41,92,.14)}
+footer .soc svg{width:20px;height:20px;display:block}
 a.link{color:#2b6ff2}
 @media(max-width:600px){.btn{display:block;width:100%;margin:10px 0}}
 </style>
@@ -142,7 +146,26 @@ a.link{color:#2b6ff2}
 <p class="note">Your feedback goes straight to Anmol's email.</p>
 </section>
 
-<footer>© 2026 Tej AI &middot; Developed by Anmol Sharma &middot; Made in India</footer>
+<footer>
+<div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px">
+<img src="/tejlabs-badge-48.png" alt="Tej Labs logo" style="width:34px;height:34px;border-radius:8px;box-shadow:0 2px 8px rgba(18,41,92,.18)">
+<span style="font-weight:800;color:#1b2a4a">Tej Labs</span><span style="color:#7c8db0">&middot; India ka apna AI</span>
+</div>
+<div class="soc" aria-label="Follow Tej AI">
+<a href="https://www.youtube.com/@tejaiapp" target="_blank" rel="noopener" aria-label="Tej AI on YouTube">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+YouTube
+</a>
+<a href="https://www.instagram.com/tejaiapp" target="_blank" rel="noopener" aria-label="Tej AI on Instagram">
+<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDD55"/><stop offset=".45" stop-color="#FF543E"/><stop offset=".75" stop-color="#C837AB"/><stop offset="1" stop-color="#7638FA"/></linearGradient></defs><path fill="url(#igg)" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.9a6.9 6.9 0 1 0 0 13.8 6.9 6.9 0 0 0 0-13.8zm0 11.4a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm7.2-11.7a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0z"/></svg>
+Instagram
+</a>
+<a href="https://www.facebook.com/profile.php?id=61597704824396" target="_blank" rel="noopener" aria-label="Tej AI on Facebook">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+Facebook
+</a>
+</div>
+© 2026 Tej AI &middot; A Tej Labs product &middot; Developed by Anmol Sharma &middot; Made in India</footer>
 </div>
 <script>
 document.getElementById('fbsend').onclick=function(){
